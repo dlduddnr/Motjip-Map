@@ -6,7 +6,7 @@ import html
 import json
 import math
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import folium
 import requests
@@ -108,12 +108,14 @@ def make_map(rows):
         description = esc(row["description"] or "아직 관리자 설명이 등록되지 않았습니다.").replace("\n", "<br>")
         address, exit_text = esc(row["address"]), esc(row["exit"] or "출구 확인 필요")
         type_text = esc(" · ".join(row["types"]))
-        map_query = quote(row["name"] + " " + row["address"])
+        map_query = quote(row["name"], safe="")
+        detail_id = esc(row["id"])
         popup = f"""
         <div style="font-family:Arial,sans-serif;min-width:240px;max-width:310px;line-height:1.65;color:#172638">
           <div style="font-size:12px;color:{COLOR_TEXT[row['category']]};font-weight:700">{category} · {type_text}</div>
           <div style="font-size:19px;font-weight:700;margin:4px 0 8px">{name}</div>
           <div style="font-size:13px;white-space:normal;overflow-wrap:anywhere">{description}</div>
+          <button type="button" data-shop="{detail_id}" onclick="window.showShop(this.dataset.shop)" style="display:block;margin-top:10px;background:#245b48;color:white;border:0;border-radius:7px;padding:9px 15px;cursor:pointer">자세히 보기</button>
           <hr style="border:0;border-top:1px solid #dbe3e9;margin:12px 0">
           <div style="font-size:12px;color:#607080">가까운 지하철 출구 (안내 기준)</div>
           <div style="font-size:14px;font-weight:700">{exit_text}</div>
@@ -122,12 +124,18 @@ def make_map(rows):
         </div>"""
         folium.Marker([row["lat"], row["lon"]], tooltip=folium.Tooltip(name),
                       popup=folium.Popup(popup, max_width=340),
-                      icon=folium.Icon(color=COLORS[row["category"]], icon="cutlery", prefix="fa")).add_to(m)
+                      icon=folium.DivIcon(icon_size=(28,28), icon_anchor=(14,14), html=f'<div style="background:{COLOR_TEXT[row["category"]]};border:2px solid white;border-radius:50%;width:28px;height:28px;box-shadow:0 2px 5px #0005;color:white;text-align:center;line-height:24px;font-size:15px">●</div>')).add_to(m)
     if len(rows) > 1:
         m.fit_bounds([[r["lat"], r["lon"]] for r in rows], padding=(36, 36), max_zoom=15)
     elif len(rows) == 1:
         m.location = [rows[0]["lat"], rows[0]["lon"]]
         m.options["zoom"] = 16
+    # Detail panel stays inside the map iframe, so no cross-frame messaging is needed.
+    data = json.dumps({r["id"]: {k:r.get(k, "") for k in ("name","description","address","exit","category","photo_url","details")} for r in rows}, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    panel = """<style>#shop-detail{position:fixed;right:10px;top:10px;bottom:10px;width:min(340px,calc(100% - 20px));z-index:9999;background:white;color:#172638;padding:18px;border-radius:12px;box-shadow:0 4px 22px #0004;overflow:auto;box-sizing:border-box;font:15px/1.6 Arial,sans-serif}#shop-detail[hidden]{display:none}#shop-detail img{width:100%;max-height:230px;object-fit:cover;border-radius:8px}#shop-detail p{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+    <aside id="shop-detail" hidden aria-label="상점 상세 정보"><button type="button" onclick="this.parentElement.hidden=true" style="float:right;border:0;background:#eee;border-radius:6px;padding:8px;cursor:pointer">닫기 ×</button><h2 id="sd-name"></h2><p id="sd-cat"></p><img id="sd-photo" alt="매장 사진" hidden><p id="sd-placeholder"></p><p id="sd-desc"></p><p id="sd-more"></p><hr><p id="sd-exit"></p><p id="sd-address"></p><a id="sd-link" target="_blank" rel="noopener noreferrer">네이버 지도에서 확인</a></aside>
+    <script>const shopDetails=__DATA__;window.showShop=function(id){const r=shopDetails[id];if(!r)return;const el=x=>document.getElementById(x);el('sd-name').textContent=r.name;el('sd-cat').textContent=r.category;el('sd-desc').textContent=r.description||'설명 미등록';el('sd-more').textContent=r.details||'';el('sd-exit').textContent='가까운 지하철 출구: '+(r.exit||'확인 필요');el('sd-address').textContent=r.address;el('sd-link').href='https://map.naver.com/p/search/'+encodeURIComponent(r.name);const img=el('sd-photo'),msg=el('sd-placeholder');img.hidden=true;img.removeAttribute('src');msg.textContent='등록된 매장 사진이 없습니다.';if(/^https:\/\//i.test(r.photo_url||'')){img.onload=()=>{img.hidden=false;msg.textContent=''};img.onerror=()=>{img.hidden=true;msg.textContent='사진을 불러올 수 없습니다.'};img.src=r.photo_url;}el('shop-detail').hidden=false;};</script>"""
+    m.get_root().html.add_child(folium.Element(panel.replace("__DATA__", data)))
     return m
 
 def toggle_filter(options, state_key, columns):
@@ -139,9 +147,13 @@ def toggle_filter(options, state_key, columns):
         def toggle(value=option, key=state_key):
             current = st.session_state[key]
             st.session_state[key] = [v for v in current if v != value] if value in current else current + [value]
-        cols[i % columns].button(option, key=f"filter_{state_key}_{option}",
-                                  type="primary" if option in selected else "secondary",
-                                  use_container_width=True, on_click=toggle)
+        key = f"filter_{state_key}_{i}"
+        color = COLOR_TEXT.get(option, "#245b48")
+        if option in selected:
+            st.markdown(f"<style>.st-key-{key} button{{background:{color}!important;border-color:{color}!important;color:white!important}}.st-key-{key} button p{{color:white!important}}</style>", unsafe_allow_html=True)
+        with cols[i % columns]:
+            with st.container(key=key):
+                st.button(option, key=key+"_button", type="primary" if option in selected else "secondary", use_container_width=True, on_click=toggle)
     return selected
 
 
@@ -191,6 +203,8 @@ def admin_view(rows, sha):
     with st.form("edit_" + selected + "_" + (sha or "preview")):
         name = st.text_input("상점명", row["name"], max_chars=100)
         description = st.text_area("방문자에게 공개할 설명", row["description"], height=160, max_chars=2500)
+        photo_url = st.text_input("매장 사진 URL (https:// 이미지 주소)", row.get("photo_url", ""), max_chars=1500)
+        details = st.text_area("자세히 보기 추가 설명", row.get("details", ""), max_chars=5000)
         exit_text = st.text_input("가까운 지하철역 및 출구", row["exit"], max_chars=150)
         address = st.text_input("도로명주소", row["address"], max_chars=200)
         col1, col2 = st.columns(2)
@@ -204,9 +218,11 @@ def admin_view(rows, sha):
         try:
             if not name.strip() or not address.strip() or not types:
                 raise ValueError("상점명, 주소, 밥/디저트 분류를 입력해 주세요.")
+            if photo_url.strip() and (urlsplit(photo_url.strip()).scheme != "https" or not urlsplit(photo_url.strip()).hostname):
+                raise ValueError("사진은 https:// 이미지 주소를 입력하세요.")
             update_shop(rows, sha, selected, {"name":name.strip(),"description":description.strip(),
                        "exit":exit_text.strip(),"address":address.strip(),"category":category,
-                       "types":types,"lat":lat,"lon":lon})
+                       "types":types,"lat":lat,"lon":lon,"photo_url":photo_url.strip(),"details":details.strip()})
             st.session_state.flash = "저장 완료! 방문자가 새로고침하면 변경된 정보가 표시됩니다."
             st.rerun()
         except (RuntimeError, ValueError, PermissionError) as exc:
@@ -224,7 +240,12 @@ def admin_view(rows, sha):
 st.markdown("""
 <style>
 .block-container{padding-top:2.1rem;max-width:1280px}
-div[data-testid="stSidebar"]{background:#f1f5f2}
+@media(max-width:768px){
+[data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"]{position:fixed!important;top:76px!important;left:10px!important;z-index:100000!important;background:var(--background-color,#fff);border-radius:8px;box-shadow:0 2px 8px #0004}
+.block-container{padding-top:5rem!important}
+}
+.st-key-home_visitor button{min-height:95px;font-size:1.4rem;background:#245b48!important;color:white!important}
+.st-key-home_visitor button p{font-size:1.4rem;color:white!important}
 </style>
 """, unsafe_allow_html=True)
 st.title("연신내·구파발 지역 상점 지도")
@@ -233,21 +254,14 @@ if "role" not in st.session_state:
     st.session_state.role = "home"
 if st.session_state.role == "home":
     st.write("이용할 화면을 선택하세요.")
-    left, right = st.columns(2)
-    with left:
-        with st.container(border=True):
-            st.subheader("방문자")
-            st.write("음식점을 검색하고 지도에서 정보를 확인합니다.")
-            if st.button("방문자", type="primary", use_container_width=True):
-                st.session_state.role = "visitor"
-                st.rerun()
-    with right:
-        with st.container(border=True):
-            st.subheader("관리자")
-            st.write("공개 상점의 설명과 위치 정보를 관리합니다.")
-            if st.button("관리자", use_container_width=True):
-                st.session_state.role = "login"
-                st.rerun()
+    with st.container(key="home_visitor"):
+        if st.button("방문자 · 맛집 지도 바로 보기", type="primary", use_container_width=True):
+            st.session_state.role = "visitor"
+            st.rerun()
+    st.caption("음식점을 검색하고 지도에서 정보를 확인하세요.")
+    if st.button("관리자 로그인", type="secondary"):
+        st.session_state.role = "login"
+        st.rerun()
     st.stop()
 if st.session_state.role == "login":
     if st.button("← 처음 화면", on_click=reset_role):
