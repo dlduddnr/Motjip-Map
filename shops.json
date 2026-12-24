@@ -99,11 +99,13 @@
     "lat": 37.636552555214,
     "lon": 126.91752754406,
     "exit": "구파발역 4번 출구 (롯데몰 연결통로 이용 가능)",
-    "description": "롯데몰 은평점에 있는 중식당.",
+    "description": "롯데몰 은평점에 있는 중식당\n짜장면부터 짬뽕까지 없는 중식이 없음",
     "sources": [
       "https://jusoga.com/b/1138011400100610000000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%ED%86%B5%EC%9D%BC%EB%A1%9C-1050-%EC%A7%84%EA%B4%80%EB%8F%99",
       "https://chungcheongdo.kr/lotte-1021-showtimes-booking-parking/"
-    ]
+    ],
+    "photo_url": "",
+    "details": "지연 맴버가 모두 추천하는 중식당"
   },
   {
     "id": "jjamppong",
