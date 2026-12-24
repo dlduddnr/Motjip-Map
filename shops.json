@@ -1,0 +1,334 @@
+[
+  {
+    "id": "gamjatang",
+    "name": "감자탕을 만드는 형제들",
+    "category": "한식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 통일로83길 6-8",
+    "lat": 37.62141,
+    "lon": 126.91925,
+    "exit": "연신내역 7번 출구",
+    "description": "감자탕과 뼈해장국을 판매하는 식당.",
+    "sources": [
+      "https://daejeon.ferrorium.com/p/food/1021004835",
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EA%B0%90%EC%9E%90%ED%83%95%EC%9D%84%EB%A7%8C%EB%93%9C%EB%8A%94%ED%98%95%EC%A0%9C%EB%93%A4-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%A0%90"
+    ]
+  },
+  {
+    "id": "seonsan",
+    "name": "선산곱창",
+    "category": "한식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로28길 16",
+    "lat": 37.6173324,
+    "lon": 126.9214331,
+    "exit": "연신내역 4번 출구",
+    "description": "곱창전골을 중심으로 식사를 제공하는 식당.",
+    "sources": [
+      "https://findby.co.kr/details/03385-113804133159-st-652c0b20f27008be2c524bf7",
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EA%B9%80%ED%83%9C%EC%A3%BC%EC%84%A0%EC%82%B0%EA%B3%B1%EC%B0%BD-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%A0%90"
+    ]
+  },
+  {
+    "id": "jeil",
+    "name": "제일곱창",
+    "category": "한식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로29길 20-11",
+    "lat": 37.6197694,
+    "lon": 126.9185472,
+    "exit": "연신내역 1번 출구",
+    "description": "곱창과 대창 등 구이 요리를 제공하는 식당.",
+    "sources": [
+      "https://ko.findby.co.kr/details/03330-113804133160-st-652c0af8f27008be2c51d832",
+      "https://xn--299ayyj02d.com/%EB%A7%A4%EC%9E%A5/%EC%A0%9C%EC%9D%BC%EA%B3%B1%EC%B0%BD-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%A7%81%EC%98%81%EC%A0%90"
+    ]
+  },
+  {
+    "id": "auseong",
+    "name": "아우성황소곱창",
+    "category": "한식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로29길 14-12",
+    "lat": 37.6194,
+    "lon": 126.9192,
+    "exit": "연신내역 7번 출구",
+    "description": "소곱창과 모둠구이를 판매하는 식당.",
+    "sources": [
+      "https://daejeon.ferrorium.com/p/food/20869021",
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%95%84%EC%9A%B0%EC%84%B1%ED%99%A9%EC%86%8C%EA%B3%B1%EC%B0%BD"
+    ]
+  },
+  {
+    "id": "rokgalbi",
+    "name": "록갈비",
+    "category": "한식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로29길 30-18",
+    "lat": 37.62030148802,
+    "lon": 126.91765621546,
+    "exit": "연신내역 1번 출구",
+    "description": "쪽갈비를 중심으로 한 한식당.",
+    "sources": [
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%A1%9D%EA%B0%88%EB%B9%84-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%A0%90",
+      "https://jusoga.com/b/1138010400104310001034513/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%EC%97%B0%EC%84%9C%EB%A1%9C29%EA%B8%B8-30-18-%EA%B0%88%ED%98%84%EB%8F%99"
+    ]
+  },
+  {
+    "id": "shinchai",
+    "name": "신차이",
+    "category": "중식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 통일로 1050 롯데몰 은평점 4층",
+    "lat": 37.636552555214,
+    "lon": 126.91752754406,
+    "exit": "구파발역 4번 출구 (롯데몰 연결통로 이용 가능)",
+    "description": "롯데몰 은평점에 있는 중식당.",
+    "sources": [
+      "https://jusoga.com/b/1138011400100610000000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%ED%86%B5%EC%9D%BC%EB%A1%9C-1050-%EC%A7%84%EA%B4%80%EB%8F%99",
+      "https://chungcheongdo.kr/lotte-1021-showtimes-booking-parking/"
+    ]
+  },
+  {
+    "id": "jjamppong",
+    "name": "짬뽕지존",
+    "category": "중식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 통일로 855-20",
+    "lat": 37.6196702,
+    "lon": 126.919901,
+    "exit": "연신내역 7번 출구",
+    "description": "짬뽕과 중식 메뉴를 판매하는 식당.",
+    "sources": [
+      "https://jjamppongjijon.kr/store/k2011356024",
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%A7%AC%EB%BD%95%EC%A7%80%EC%A1%B4-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%A0%90",
+      "https://findby.co.kr/details/03330-113803000008-st-652c0ae0f27008be2c519393"
+    ]
+  },
+  {
+    "id": "junghwawon",
+    "name": "중화원",
+    "category": "중식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로26길 9",
+    "lat": 37.6170925,
+    "lon": 126.9205491,
+    "exit": "연신내역 4번 출구",
+    "description": "연신내에 위치한 중식당. 불광동 동명 상점과 구분.",
+    "sources": [
+      "https://findby.co.kr/details/03385-113804133157-st-652c0b20f27008be2c524dd3",
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%A4%91%ED%99%94%EC%9B%90-%EB%8C%80%EC%A1%B0%EB%8F%99",
+      "https://ko.findby.co.kr/details/03385-113804133157-st-652c0b20f27008be2c524dd3"
+    ]
+  },
+  {
+    "id": "gupabalpasta",
+    "name": "구파발파스타",
+    "category": "양식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 진관4로 17 (820동 상가)",
+    "lat": 37.6440574,
+    "lon": 126.9227323,
+    "exit": "구파발역 1번 출구 (같은 주소 안내 기준, 확인 필요)",
+    "description": "은평뉴타운 상림마을의 파스타 전문점.",
+    "sources": [
+      "https://findby.co.kr/details/03302-113803111012-st-652c0baff27008be2c53f209",
+      "https://www.easysearch.kr/hospital-a1106250/"
+    ]
+  },
+  {
+    "id": "rolling",
+    "name": "롤링파스타",
+    "category": "양식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로 217 2층",
+    "lat": 37.61807154517,
+    "lon": 126.91965965464,
+    "exit": "연신내역 6번 출구",
+    "description": "파스타와 피자 등을 제공하는 식당.",
+    "sources": [
+      "https://daejeon.ferrorium.com/p/food/1176150095",
+      "https://www.diningcode.com/profile.php?rid=oL2gLSeA74QY",
+      "https://jusoga.com/b/1138010400104560002031494/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%EC%97%B0%EC%84%9C%EB%A1%9C-217-%EA%B0%88%ED%98%84%EB%8F%99"
+    ]
+  },
+  {
+    "id": "modern12",
+    "name": "모던12",
+    "category": "양식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로28길 9",
+    "lat": 37.61788,
+    "lon": 126.921232,
+    "exit": "연신내역 4번 출구",
+    "description": "파스타와 리조또 등 양식 메뉴를 판매하는 식당.",
+    "sources": [
+      "https://xn--hq1bk10a0wb12g.kr/facility/motel-inn-ktmlar/",
+      "https://www.diningcode.com/profile.php?rid=gWuz9UjATAOf"
+    ]
+  },
+  {
+    "id": "rosso",
+    "name": "로쏘파스타",
+    "category": "양식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 진관2로 19 휴먼프라자 1층",
+    "lat": 37.634762071922,
+    "lon": 126.91948552333,
+    "exit": "구파발역 3번 출구 (방문 후기 기준)",
+    "description": "파스타, 피자, 리조또 등을 판매하는 식당.",
+    "sources": [
+      "https://www.diningcode.com/profile.php?rid=zECitJrTfpbs",
+      "https://jusoga.com/b/1138011400100740000000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%EC%A7%84%EA%B4%802%EB%A1%9C-19-%EC%A7%84%EA%B4%80%EB%8F%99"
+    ]
+  },
+  {
+    "id": "roadless",
+    "name": "로드리스 베이커리",
+    "category": "양식",
+    "types": [
+      "디저트"
+    ],
+    "address": "서울특별시 은평구 통일로 660 북한산 푸르지오 상가 2층",
+    "lat": 37.605410907517,
+    "lon": 126.93624302343,
+    "exit": "불광역 2번 출구 (같은 건물 안내 기준, 확인 필요)",
+    "description": "빵과 베이커리 메뉴를 판매하는 상점.",
+    "sources": [
+      "https://daejeon.ferrorium.com/p/cafe/1701641091",
+      "https://www.seoulnoin.or.kr/senior/find-person_view.asp?idx=4110&keyfield=&keyword=&p=33",
+      "https://jusoga.com/b/1138010200102810000000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%ED%86%B5%EC%9D%BC%EB%A1%9C-660-%EB%85%B9%EB%B2%88%EB%8F%99"
+    ]
+  },
+  {
+    "id": "katsu",
+    "name": "카츠몬스터",
+    "category": "일식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로28길 4-1",
+    "lat": 37.6181832,
+    "lon": 126.9206015,
+    "exit": "연신내역 4번 출구",
+    "description": "돈카츠를 중심으로 한 식당.",
+    "sources": [
+      "https://superchart.com/ko/stores/katsu-monster-yeonsinnae/",
+      "https://findby.co.kr/details/03385-113804133159-st-652c0b20f27008be2c524e60"
+    ]
+  },
+  {
+    "id": "hoco",
+    "name": "호코",
+    "category": "일식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로27길 21 2층",
+    "lat": 37.6183122,
+    "lon": 126.9171144,
+    "exit": "연신내역 7번 출구 (6번 출구 안내도 있음)",
+    "description": "돈카츠와 라멘 등을 판매하는 식당.",
+    "sources": [
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%ED%98%B8%EC%BD%94-%EC%97%B0%EC%8B%A0%EB%82%B4%EB%B3%B8%EC%A0%90",
+      "https://www.diningcode.com/profile.php?rid=KsWP7Kv4jt8M",
+      "https://dorojuso.kr/1138010400101100041031442/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%EC%97%B0%EC%84%9C%EB%A1%9C27%EA%B8%B8-21-%EA%B0%88%ED%98%84%EB%8F%99"
+    ]
+  },
+  {
+    "id": "daon",
+    "name": "다온카츠",
+    "category": "일식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 연서로29길 21-11",
+    "lat": 37.6189289,
+    "lon": 126.9178881,
+    "exit": "연신내역 1번 출구",
+    "description": "돈카츠를 중심으로 식사 메뉴를 제공하는 식당.",
+    "sources": [
+      "https://ko.findby.co.kr/details/03331-113804133160-st-652c0ae0f27008be2c519262",
+      "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%8B%A4%EC%98%A8%EC%B9%B4%EC%B8%A0-%EC%97%B0%EC%8B%A0%EB%82%B4%EB%B3%B8%EC%A0%90"
+    ]
+  },
+  {
+    "id": "ginzaryoko",
+    "name": "긴자료코",
+    "category": "일식",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 진관3로 11 101동 상가",
+    "lat": 37.639236775288,
+    "lon": 126.91818235408,
+    "exit": "구파발역 1번 출구 (같은 건물 안내 기준, 확인 필요)",
+    "description": "은평진관점. 돈카츠와 일본식 식사 메뉴를 제공.",
+    "sources": [
+      "https://place.clariosync.com/region/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%9D%80%ED%8F%89%EA%B5%AC/%EC%A7%84%EA%B4%80%EB%8F%99/%EC%9D%BC%EC%8B%9D",
+      "https://xn--299ayyj02d.com/%EB%A7%A4%EC%9E%A5/%EC%96%91%EC%B2%A0%EB%B6%81%EA%B3%B1%EC%B0%BD-%EC%9D%80%ED%8F%89%EB%89%B4%ED%83%80%EC%9A%B4%EC%A0%90",
+      "https://jusoga.com/b/1138011400100640000000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%EC%A7%84%EA%B4%803%EB%A1%9C-11-%EC%A7%84%EA%B4%80%EB%8F%99-%EC%9D%80%ED%8F%89%EB%89%B4%ED%83%80%EC%9A%B4%ED%9E%90%EB%8D%B0%EC%8A%A4%ED%95%98%EC%9E%84"
+    ]
+  },
+  {
+    "id": "swagat",
+    "name": "스와가트",
+    "category": "기타",
+    "types": [
+      "밥"
+    ],
+    "address": "서울특별시 은평구 통일로 1030 헤스티아 1차 상가 2층",
+    "lat": 37.634279511747,
+    "lon": 126.91742010525,
+    "exit": "구파발역 3번 출구",
+    "description": "인도식 커리와 난 등을 제공하는 식당.",
+    "sources": [
+      "https://www.diningcode.com/profile.php?rid=Ajof84QkKaz3",
+      "https://superchart.com/ko/%40seoul-brass-stairs-soup-pot/gupabal-indian-curry-mom-naan-pairing/",
+      "https://jusoga.com/b/1138011400100930022000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9D%80%ED%8F%89%EA%B5%AC-%ED%86%B5%EC%9D%BC%EB%A1%9C-1030-%EC%A7%84%EA%B4%80%EB%8F%99"
+    ]
+  },
+  {
+    "id": "cafe",
+    "name": "카페와 바네빈",
+    "category": "기타",
+    "types": [
+      "밥",
+      "디저트"
+    ],
+    "address": "서울특별시 은평구 연서로 260",
+    "lat": 37.6199655,
+    "lon": 126.9236744,
+    "exit": "연신내역 3번 출구 (인접 주소 기준, 확인 필요)",
+    "description": "검색된 상호는 ‘카페와 반미 빈’. 반미와 커피를 판매하는 것으로 확인되며 상호 일치 여부 확인 필요.",
+    "sources": [
+      "https://pharmacy.yohan1002.com/%EC%A7%80%EC%97%AD/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%9D%80%ED%8F%89%EA%B5%AC/",
+      "https://findby.co.kr/details/03350-113803111006-st-652c0b28f27008be2c5265dd",
+      "https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%EC%99%80%20%EB%B0%98%EB%AF%B8%20%EB%B9%88%20%EC%9D%80%ED%8F%89%EA%B5%AC"
+    ]
+  }
+]
