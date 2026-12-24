@@ -314,7 +314,7 @@
   },
   {
     "id": "cafe",
-    "name": "카페와 바네빈",
+    "name": "카페와 반미 JIN",
     "category": "기타",
     "types": [
       "밥",
@@ -329,6 +329,8 @@
       "https://pharmacy.yohan1002.com/%EC%A7%80%EC%97%AD/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%9D%80%ED%8F%89%EA%B5%AC/",
       "https://findby.co.kr/details/03350-113803111006-st-652c0b28f27008be2c5265dd",
       "https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%EC%99%80%20%EB%B0%98%EB%AF%B8%20%EB%B9%88%20%EC%9D%80%ED%8F%89%EA%B5%AC"
-    ]
+    ],
+    "photo_url": "",
+    "details": ""
   }
 ]
