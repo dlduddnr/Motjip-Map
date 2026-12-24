@@ -29,11 +29,13 @@
     "lat": 37.6173324,
     "lon": 126.9214331,
     "exit": "연신내역 4번 출구",
-    "description": "곱창전골을 중심으로 식사를 제공하는 식당.",
+    "description": "곱창전골을 중심으로 식사를 제공하는 식당.\n치즈 계란말이 매우 추천",
     "sources": [
       "https://findby.co.kr/details/03385-113804133159-st-652c0b20f27008be2c524bf7",
       "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EA%B9%80%ED%83%9C%EC%A3%BC%EC%84%A0%EC%82%B0%EA%B3%B1%EC%B0%BD-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%A0%90"
-    ]
+    ],
+    "photo_url": "",
+    "details": "개그맨 이선민도 추천한 곱창 전골 맛집"
   },
   {
     "id": "jeil",
