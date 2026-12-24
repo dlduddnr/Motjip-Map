@@ -130,14 +130,35 @@ def make_map(rows):
         m.options["zoom"] = 16
     return m
 
+def toggle_filter(options, state_key, columns):
+    if state_key not in st.session_state:
+        st.session_state[state_key] = list(options)
+    selected = st.session_state[state_key]
+    cols = st.columns(columns)
+    for i, option in enumerate(options):
+        def toggle(value=option, key=state_key):
+            current = st.session_state[key]
+            st.session_state[key] = [v for v in current if v != value] if value in current else current + [value]
+        cols[i % columns].button(option, key=f"filter_{state_key}_{option}",
+                                  type="primary" if option in selected else "secondary",
+                                  use_container_width=True, on_click=toggle)
+    return selected
+
+
+def reset_filters():
+    st.session_state.filter_categories = list(CATEGORIES)
+    st.session_state.filter_types = list(TYPES)
+
+
 def visitor_view(rows):
     with st.sidebar:
         st.header("음식점 검색")
-        categories = st.multiselect("음식 종류", CATEGORIES, default=CATEGORIES, key="categories")
-        types = st.multiselect("밥 / 디저트", TYPES, default=TYPES, key="types")
-        st.caption("같은 항목에서는 여러 개 선택 가능. 두 필터를 동시에 적용합니다.")
-        if st.button("필터 초기화", on_click=lambda: (st.session_state.update(categories=CATEGORIES, types=TYPES))):
-            pass
+        st.markdown("**음식 종류**")
+        categories = toggle_filter(CATEGORIES, "filter_categories", 3)
+        st.markdown("**밥 / 디저트**")
+        types = toggle_filter(TYPES, "filter_types", 2)
+        st.caption("색이 채워진 버튼은 선택 상태입니다. 다시 누르면 해제됩니다.")
+        st.button("필터 초기화", on_click=reset_filters, use_container_width=True)
         st.divider()
         for cat in CATEGORIES:
             st.markdown(f'<span style="color:{COLOR_TEXT[cat]}">●</span> {cat}', unsafe_allow_html=True)
